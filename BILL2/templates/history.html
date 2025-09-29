@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sidivinayak Canteen - History</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="app">
+    <div class="card header">
+      <div>
+        <h1>🕘 Order History - Sidivinayak Canteen</h1>
+        <p class="subtitle">Newest orders are shown first.</p>
+      </div>
+      <div class="no-print">
+        <a href="{{ url_for('index') }}" class="btn secondary">New Order</a>
+      </div>
+    </div>
+
+    <div class="card container">
+      {% if orders %}
+      <div class="section">
+        <table>
+          <thead>
+            <tr>
+              <th>Order #</th>
+              <th>Date &amp; Time</th>
+              <th>Items</th>
+              <th style="width:140px">Grand Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for order in orders %}
+            <tr>
+              <td>{{ order.order_id }}</td>
+              <td>{{ order.timestamp }}</td>
+              <td>
+                {% for item, qty, price, line_total in order.cart %}
+                  {{ item }} × {{ qty }} (Rs. {{ price }}){% if not loop.last %}, {% endif %}
+                {% endfor %}
+              </td>
+              <td>Rs. {{ order.grand_total }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+        <p>No orders yet.</p>
+      {% endif %}
+    </div>
+  </div>
+</body>
+</html>
+
+

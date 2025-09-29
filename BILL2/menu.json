@@ -1,0 +1,22 @@
+{
+  "Breakfast": {
+    "Idly": 30,
+    "Medu Vada": 35,
+    "Ambule": 30,
+    "Single Idly": 10,
+    "Single Medu Vada": 15,
+    "Single Ambule": 10
+  },
+  "Beverages": {
+    "Tea Full": 10,
+    "Tea Half": 5,
+    "Coffee": 20,
+    "Black Tea": 10,
+    "Water 1L": 20,
+    "Water 500ml": 10,
+    "Sprite 1L": 40,
+    "Sprite 250ml": 20,
+    "Cola 1L": 40,
+    "Cola 250ml": 20
+  }
+}

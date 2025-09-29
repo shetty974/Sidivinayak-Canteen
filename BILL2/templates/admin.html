@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sidivinayak Canteen - Admin</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="app">
+    <div class="card header">
+      <div>
+        <h1>🛠️ Admin - Sidivinayak Canteen</h1>
+        <p class="subtitle">Update prices or add menu items. Default PIN: 1234 (set ADMIN_PIN env var).</p>
+      </div>
+      <div class="no-print">
+        <a href="{{ url_for('index') }}" class="btn secondary">Home</a>
+      </div>
+    </div>
+
+    {% if error %}
+      <div class="card" style="border-left:4px solid #ef4444;">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" class="card container">
+      <div class="section">
+        <label>PIN</label>
+        <input type="password" name="pin" placeholder="Enter admin PIN" required />
+      </div>
+
+      <div class="section">
+        <h3>Update Prices</h3>
+        {% for category, items in menu.items() %}
+          <h4 style="margin-top:8px;">{{ category }}</h4>
+          {% for item, price in items.items() %}
+            <div class="item-row">
+              <div class="item-meta"><strong>{{ item }}</strong></div>
+              <div class="qty-wrap">
+                <input type="number" min="0" name="price__{{ category }}__{{ item }}" value="{{ price }}" />
+              </div>
+            </div>
+          {% endfor %}
+        {% endfor %}
+      </div>
+
+      <div class="section">
+        <h3>Add New Item</h3>
+        <div class="item-row">
+          <div class="item-meta">
+            <input type="text" name="new_category" placeholder="Category (e.g., Breakfast)" />
+          </div>
+          <div class="qty-wrap" style="gap:8px;">
+            <input type="text" name="new_name" placeholder="Item name" />
+            <input type="number" min="0" name="new_price" placeholder="Price" />
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit">Save Changes</button>
+      </div>
+    </form>
+  </div>
+</body>
+</html>
+
+
